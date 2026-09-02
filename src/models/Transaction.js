@@ -2,8 +2,8 @@ const mongoose = require('mongoose');
 
 const { Schema } = mongoose;
 
-// Har membership payment attempt (order create se lekar success/failed tak)
-// - ye hi Revenue Analytics aur Transaction Logs ka data source hai
+// Every membership payment attempt (from order creation through success/failed)
+// - this is the data source for Revenue Analytics and Transaction Logs
 const transactionSchema = new Schema(
   {
     user: { type: Schema.Types.ObjectId, ref: 'User', required: true, index: true },

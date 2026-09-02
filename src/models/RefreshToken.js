@@ -13,7 +13,7 @@ const refreshTokenSchema = new Schema(
   { timestamps: true }
 );
 
-// Expired tokens automatically delete ho jayenge (jaise OTP model me tha)
+// Expired tokens will be automatically deleted (like it was in the OTP model)
 refreshTokenSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 
 const RefreshToken = mongoose.model('RefreshToken', refreshTokenSchema);

@@ -9,12 +9,12 @@ const sendInterest = asyncHandler(async (req, res) => {
 
 const getSentInterests = asyncHandler(async (req, res) => {
   const interests = await interestService.getSentInterests(req.user._id);
-  return sendSuccess(res, 200, 'Sent interests retrieved.', { interests });
+  return sendSuccess(res, 200, 'Sent interests fetched.', { interests });
 });
 
 const getReceivedInterests = asyncHandler(async (req, res) => {
   const interests = await interestService.getReceivedInterests(req.user._id);
-  return sendSuccess(res, 200, 'Received interests retrieved.', { interests });
+  return sendSuccess(res, 200, 'Received interests fetched.', { interests });
 });
 
 const acceptInterest = asyncHandler(async (req, res) => {
@@ -29,12 +29,12 @@ const declineInterest = asyncHandler(async (req, res) => {
 
 const getMatches = asyncHandler(async (req, res) => {
   const matches = await interestService.getMatches(req.user._id);
-  return sendSuccess(res, 200, 'Matches retrieved.', { matches });
+  return sendSuccess(res, 200, 'Matches fetched.', { matches });
 });
 
 const getConnectionStatus = asyncHandler(async (req, res) => {
   const status = await interestService.getConnectionStatus(req.user._id, req.params.userId);
-  return sendSuccess(res, 200, 'Connection status retrieved.', status);
+  return sendSuccess(res, 200, 'Connection status fetched.', status);
 });
 
 module.exports = {

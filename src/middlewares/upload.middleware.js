@@ -15,7 +15,7 @@ const storage = new CloudinaryStorage({
 function fileFilter(req, file, cb) {
   const allowedMimeTypes = ['image/jpeg', 'image/png', 'image/webp'];
   if (!allowedMimeTypes.includes(file.mimetype)) {
-    return cb(new ApiError(400, 'Sirf JPG, PNG, ya WEBP images allowed hain.', 'INVALID_FILE_TYPE'));
+    return cb(new ApiError(400, 'Only JPG, PNG, or WEBP images are allowed.', 'INVALID_FILE_TYPE'));
   }
   return cb(null, true);
 }

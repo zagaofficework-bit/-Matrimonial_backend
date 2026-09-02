@@ -2,7 +2,7 @@ const mongoose = require('mongoose');
 
 const { Schema } = mongoose;
 
-// Har sensitive admin/staff action yahan record hota hai - "kisne, kab, kya kiya"
+// Every sensitive admin/staff action gets recorded here - "who did what, when"
 const auditLogSchema = new Schema(
   {
     admin: { type: Schema.Types.ObjectId, ref: 'User', required: true, index: true },

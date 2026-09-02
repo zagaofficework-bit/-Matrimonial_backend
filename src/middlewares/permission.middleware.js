@@ -9,7 +9,7 @@ const ApiError = require('../utils/ApiError');
 function requirePermission(...requiredPermissions) {
   return (req, res, next) => {
     if (!req.user) {
-      throw new ApiError(401, 'Login zaroori hai.', 'UNAUTHORIZED');
+      throw new ApiError(401, 'Login required.', 'UNAUTHORIZED');
     }
 
     if (req.user.role === 'super_admin' || req.user.role === 'admin') {
@@ -22,7 +22,7 @@ function requirePermission(...requiredPermissions) {
     if (!hasPermission) {
       throw new ApiError(
         403,
-        'Is action ke liye zaroori permission nahi hai.',
+        'You do not have the required permission for this action.',
         'PERMISSION_DENIED'
       );
     }

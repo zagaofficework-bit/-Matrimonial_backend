@@ -4,28 +4,50 @@ const authService = require('../services/auth.service');
 
 const register = asyncHandler(async (req, res) => {
   const result = await authService.registerUser(req.body);
-  return sendSuccess(res, 201, 'Registration successful.', result);
+
+  return sendSuccess(
+    res,
+    201,
+    'Registration successful.',
+    result
+  );
 });
 
 const login = asyncHandler(async (req, res) => {
   const { identifier, password } = req.body;
+
   const result = await authService.login(identifier, password);
-  return sendSuccess(res, 200, 'Login successful.', result);
+
+  return sendSuccess(
+    res,
+    200,
+    'Login successful.',
+    result
+  );
 });
 
 const resetPassword = asyncHandler(async (req, res) => {
   const { phone, newPassword } = req.body;
+
   await authService.resetPassword(phone, newPassword);
-  return sendSuccess(res, 200, 'Password is reset successfully.Try logging in with your new password.', {});
+
+  return sendSuccess(
+    res,
+    200,
+    'Password reset successful. Please log in with your new password.',
+    {}
+  );
 });
 
 const forgotPassword = asyncHandler(async (req, res) => {
   const { email } = req.body;
+
   await authService.forgotPassword(email);
+
   return sendSuccess(
     res,
     200,
-    'If an account exists with that email, a reset link has been sent.',
+    'If an account exists with this email, a password reset link has been sent.',
     {}
   );
 });
@@ -33,8 +55,21 @@ const forgotPassword = asyncHandler(async (req, res) => {
 const resetPasswordWithToken = asyncHandler(async (req, res) => {
   const { token } = req.params;
   const { newPassword } = req.body;
+
   await authService.resetPasswordWithToken(token, newPassword);
-  return sendSuccess(res, 200, 'Password is reset successfully.Try logging in with your new password.', {});
+
+  return sendSuccess(
+    res,
+    200,
+    'Password reset successful. Please log in with your new password.',
+    {}
+  );
 });
 
-module.exports = { register, login, resetPassword, forgotPassword, resetPasswordWithToken };
+module.exports = {
+  register,
+  login,
+  resetPassword,
+  forgotPassword,
+  resetPasswordWithToken
+};

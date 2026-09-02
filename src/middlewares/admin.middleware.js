@@ -4,11 +4,11 @@ const ApiError = require('../utils/ApiError');
 function restrictTo(...allowedRoles) {
   return (req, res, next) => {
     if (!req.user) {
-      throw new ApiError(401, 'Login zaroori hai.', 'UNAUTHORIZED');
+      throw new ApiError(401, 'Login required.', 'UNAUTHORIZED');
     }
 
     if (!allowedRoles.includes(req.user.role)) {
-      throw new ApiError(403, 'Is kaam ke liye permission nahi hai.', 'FORBIDDEN');
+      throw new ApiError(403, 'You do not have permission for this action.', 'FORBIDDEN');
     }
 
     next();

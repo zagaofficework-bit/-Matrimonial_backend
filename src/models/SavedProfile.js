@@ -2,8 +2,8 @@ const mongoose = require('mongoose');
 
 const { Schema } = mongoose;
 
-// User ne kisi profile ko "save"/bookmark kiya hai (baad me dekhne ke liye,
-// koi interest/connect commitment nahi - sirf ek personal shortlist).
+// A user has "saved"/bookmarked a profile (to view later,
+// no interest/connect commitment involved - just a personal shortlist).
 const savedProfileSchema = new Schema(
   {
     user: { type: Schema.Types.ObjectId, ref: 'User', required: true, index: true },
@@ -12,7 +12,7 @@ const savedProfileSchema = new Schema(
   { timestamps: true }
 );
 
-// Ek user ek profile ko sirf ek hi baar save kar sakta hai
+// A user can only save a profile once
 savedProfileSchema.index({ user: 1, profile: 1 }, { unique: true });
 
 const SavedProfile = mongoose.model('SavedProfile', savedProfileSchema);

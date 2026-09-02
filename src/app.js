@@ -12,26 +12,26 @@ const app = express();
 // Security headers
 app.use(helmet());
 
-// CORS - sirf apne frontend se requests allow karo
+// CORS - only allow requests from our own frontend
 app.use(cors({ origin: env.clientUrl, credentials: true }));
 
-// JSON body padhne ke liye
+// For reading the JSON body
 app.use(express.json());
 
-// Console me har request log karega
+// Logs every request to the console
 if (env.nodeEnv !== 'test') {
   app.use(morgan('dev'));
 }
 
-// Saare API routes /api prefix ke saath
+// All API routes under the /api prefix
 app.use('/api', routes);
 
-// Root route (sirf check karne ke liye)
+// Root route (just for checking)
 app.get('/', (req, res) => {
   res.json({ success: true, message: 'Matrimony backend API is running' });
 });
 
-// Ye dono HAMESHA sabse last me aani chahiye
+// These two should ALWAYS come last
 app.use(notFound);
 app.use(errorHandler);
 

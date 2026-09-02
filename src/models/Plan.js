@@ -2,7 +2,7 @@ const mongoose = require('mongoose');
 
 const { Schema } = mongoose;
 
-// Duration keys jo frontend (Membership.jsx) already expect karta hai
+// Duration keys that the frontend (Membership.jsx) already expects
 const DURATIONS = ['1_month', '3_months', 'till_marriage'];
 
 const durationPriceSchema = new Schema(
@@ -16,7 +16,7 @@ const durationPriceSchema = new Schema(
 
 const planSchema = new Schema(
   {
-    // 'id' jaisa slug frontend use karta hai (pro / pro_max / pro_supreme ya naya)
+    // slug like 'id' that the frontend uses (pro / pro_max / pro_supreme or new)
     slug: { type: String, required: true, unique: true, trim: true, lowercase: true },
     name: { type: String, required: true, trim: true },
     topSeller: { type: Boolean, default: false },
@@ -26,7 +26,7 @@ const planSchema = new Schema(
     // Pricing in paise, per duration - matches Membership.jsx's plan.pricing[duration]
     pricing: { type: durationPriceSchema, default: () => ({}) },
 
-    // Features - check-type (bool) ya number-type (per duration)
+    // Features - check-type (bool) or number-type (per duration)
     features: {
       contactSharing: { type: Boolean, default: false },
       engagePlus: { type: Boolean, default: false },

@@ -1,7 +1,7 @@
 const multer = require('multer');
 const ApiError = require('../utils/ApiError');
 
-// Memory storage - file disk/cloud pe save nahi hogi, seedha RAM me milegi
+// Memory storage - the file won't be saved to disk/cloud, it'll be available directly in RAM
 const storage = multer.memoryStorage();
 
 const ALLOWED_MIME_TYPES = {
@@ -17,7 +17,7 @@ function fileFilter(req, file, cb) {
     return cb(
       new ApiError(
         400,
-        'Sirf Excel, CSV, Word, ya PDF files allowed hain.',
+        'Only Excel, CSV, Word, or PDF files are allowed.',
         'INVALID_FILE_TYPE'
       )
     );
@@ -28,7 +28,7 @@ function fileFilter(req, file, cb) {
 const uploadDocument = multer({
   storage,
   fileFilter,
-  limits: { fileSize: 10 * 1024 * 1024 } // 10 MB max (documents thodi badi ho sakti hain photos se)
+  limits: { fileSize: 10 * 1024 * 1024 } // 10 MB max (documents can be a bit larger than photos)
 });
 
 module.exports = { uploadDocument, ALLOWED_MIME_TYPES };

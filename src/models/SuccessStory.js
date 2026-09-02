@@ -7,11 +7,11 @@ const successStorySchema = new mongoose.Schema(
     storyDate: { type: Date, required: true },
     image: { type: String, default: null },
 
-    // Story submit karne wala member - sirf yehi user ise edit kar sakta hai.
+    // The member who submitted the story - only this user can edit it.
     creator: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
 
-    // Optional: partnerEmail se resolve hua account, agar exist karta ho.
-    // Is user ki profile pe bhi ye story dikhti hai.
+    // Optional: account resolved from partnerEmail, if it exists.
+    // This story also shows up on this user's profile.
     partnerUserId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null }
   },
   { timestamps: true }

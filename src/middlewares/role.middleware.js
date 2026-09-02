@@ -6,7 +6,7 @@ function authorizeRoles(...allowedRoles) {
       return next(
         new ApiError(
           401,
-          'Login zaroori hai.',
+          'Login required.',
           'UNAUTHORIZED'
         )
       );
@@ -16,7 +16,7 @@ function authorizeRoles(...allowedRoles) {
       return next(
         new ApiError(
           403,
-          'Aapko is action ki permission nahi hai.',
+          'You do not have permission for this action.',
           'FORBIDDEN'
         )
       );

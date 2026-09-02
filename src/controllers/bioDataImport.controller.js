@@ -7,7 +7,7 @@ const { extractProfileFields } = require('../services/bioDataFieldMatcher.servic
 
 const previewBioDataImport = asyncHandler(async (req, res) => {
   if (!req.file) {
-    throw new ApiError(400, 'Koi file nahi mili.', 'NO_FILE_UPLOADED');
+    throw new ApiError(400, 'No file was uploaded.', 'NO_FILE_UPLOADED');
   }
 
   const fileType = ALLOWED_MIME_TYPES[req.file.mimetype];
@@ -18,7 +18,7 @@ const previewBioDataImport = asyncHandler(async (req, res) => {
     return sendSuccess(
       res,
       200,
-      'File padh li, lekin koi jaani-pehchani field nahi mili. Manually bharna padega.',
+      'File was read, but no recognizable fields were found. You will need to fill it in manually.',
       { extractedFields: {} }
     );
   }
@@ -26,7 +26,7 @@ const previewBioDataImport = asyncHandler(async (req, res) => {
   return sendSuccess(
     res,
     200,
-    'Ye fields extract hui hain. Check karke PUT /api/profile/me se save karo.',
+    'These fields were extracted. Please review and save them via PUT /api/profile/me.',
     { extractedFields }
   );
 });

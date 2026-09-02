@@ -26,6 +26,7 @@ const login = asyncHandler(async (req, res) => {
   );
 });
 
+// Legacy phone-based password reset
 const resetPassword = asyncHandler(async (req, res) => {
   const { phone, newPassword } = req.body;
 
@@ -39,6 +40,7 @@ const resetPassword = asyncHandler(async (req, res) => {
   );
 });
 
+// Forgot password - send reset link by email
 const forgotPassword = asyncHandler(async (req, res) => {
   const { email } = req.body;
 
@@ -52,6 +54,7 @@ const forgotPassword = asyncHandler(async (req, res) => {
   );
 });
 
+// Reset password using email token
 const resetPasswordWithToken = asyncHandler(async (req, res) => {
   const { token } = req.params;
   const { newPassword } = req.body;

@@ -25,10 +25,10 @@ module.exports = {
     keySecret: process.env.RAZORPAY_KEY_SECRET
   },
 
-  smtp: {
-    host: process.env.SMTP_HOST,
-    port: Number(process.env.SMTP_PORT) || 587,
-    user: process.env.SMTP_USER,
-    password: process.env.SMTP_PASSWORD
-  }
+ email: {
+  host: process.env.EMAIL_HOST,
+  port: Number(process.env.EMAIL_PORT) || 587,
+  user: process.env.EMAIL_USER,
+  password: process.env.EMAIL_PASSWORD
+}
 };

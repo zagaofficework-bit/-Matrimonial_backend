@@ -16,7 +16,6 @@ const transporter = nodemailer.createTransport({
 });
 
 async function sendEmail(to, subject, text) {
-  // If email configuration is missing, use mock mode
   if (!env.email.user || !env.email.password) {
     console.log(
       `[email:mock] To: ${to} | Subject: ${subject} | ${text}`
@@ -27,13 +26,15 @@ async function sendEmail(to, subject, text) {
 
   try {
     const result = await transporter.sendMail({
-      from: env.email.user,
+      from: env.email.from || env.email.user,
       to,
       subject,
       text
     });
 
-    console.log(`[email:sent] To: ${to} | Message ID: ${result.messageId}`);
+    console.log(
+      `[email:sent] To: ${to} | Message ID: ${result.messageId}`
+    );
 
     return result;
   } catch (err) {

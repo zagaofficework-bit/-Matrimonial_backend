@@ -3,6 +3,7 @@ const crypto = require('crypto');
 const ms = require('ms');
 const env = require('../config/env');
 const RefreshToken = require('../models/RefreshToken');
+const ApiError = require('../utils/ApiError');
 
 // ACCESS TOKEN (movie ticket - chhota time, sirf verify hota hai signature se)
 function generateAccessToken(user) {
@@ -14,7 +15,14 @@ function generateAccessToken(user) {
 }
 
 function verifyAccessToken(token) {
-  return jwt.verify(token, env.jwt.accessSecret);
+  try {
+    return jwt.verify(token, env.jwt.accessSecret);
+  } catch (err) {
+    if (err.name === 'TokenExpiredError') {
+      throw new ApiError(401, 'Session expired. Please login again.', 'TOKEN_EXPIRED');
+    }
+    throw new ApiError(401, 'Invalid token.', 'INVALID_TOKEN');
+  }
 }
 
 // Refresh token ko database me store karne se pehle hash karte hain

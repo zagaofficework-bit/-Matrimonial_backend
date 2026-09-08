@@ -3,16 +3,16 @@ const User = require('../models/User');
 const ApiError = require('../utils/ApiError');
 const membershipService = require('./membership.service');
 
-// GET - apni profile dekhna
+// GET - view your own profile
 async function getMyProfile(userId) {
   const profile = await Profile.findOne({ user: userId });
   if (!profile) {
-    throw new ApiError(404, 'Profile abhi tak bani nahi hai.', 'PROFILE_NOT_FOUND');
+    throw new ApiError(404, 'Profile has not been created yet.', 'PROFILE_NOT_FOUND');
   }
   return profile;
 }
 
-// CREATE ya UPDATE - dono ek hi function se
+// CREATE or UPDATE - both handled by this one function
 async function upsertMyProfile(userId, payload) {
   const profile = await Profile.findOneAndUpdate(
     { user: userId },
@@ -22,15 +22,15 @@ async function upsertMyProfile(userId, payload) {
   return profile;
 }
 
-// USER KHUD VERIFICATION REQUEST KAREGA
+// THE USER REQUESTS VERIFICATION THEMSELVES
 async function requestVerification(userId) {
   const profile = await Profile.findOne({ user: userId });
   if (!profile) {
-    throw new ApiError(404, 'Profile nahi mili.', 'PROFILE_NOT_FOUND');
+    throw new ApiError(404, 'Profile not found.', 'PROFILE_NOT_FOUND');
   }
 
   if (profile.verification.status === 'verified') {
-    throw new ApiError(400, 'Profile pehle se verified hai.', 'ALREADY_VERIFIED');
+    throw new ApiError(400, 'Profile is already verified.', 'ALREADY_VERIFIED');
   }
 
   profile.verification.status = 'pending';
@@ -38,9 +38,9 @@ async function requestVerification(userId) {
   return profile;
 }
 
-// Home page ka "Browse Profiles" grid - saari active profiles list karta hai,
-// khud ko aur suspended/deleted users ko exclude karke. Agar logged-in user
-// ka gender pata hai to opposite gender automatically dikhata hai (jaise search me).
+// Home page's "Browse Profiles" grid - lists all active profiles,
+// excluding yourself and suspended/deleted users. If the logged-in user's
+// gender is known, it automatically shows the opposite gender (like in search).
 async function browseProfiles(currentUserId, currentUserGender) {
   const userQuery = { status: { $nin: ['suspended', 'deleted'] } };
 
@@ -59,7 +59,7 @@ async function browseProfiles(currentUserId, currentUserGender) {
   return profiles;
 }
 
-// Contact details (phone/email) sirf active premium members ko dikhte hain.
+// Contact details (phone/email) are only visible to active premium members.
 async function applyContactGating(profile, viewerUser) {
   const plain = profile.toObject ? profile.toObject() : profile;
   const isOwnProfile = viewerUser && String(plain.user?._id) === String(viewerUser._id);
@@ -78,12 +78,12 @@ async function applyContactGating(profile, viewerUser) {
   return plain;
 }
 
-// Public profile page - Profile ki apni _id se dhundhta hai
-// (ProfileCard navigate karte waqt profile._id use karta hai, user._id nahi).
+// Public profile page - looks it up by the Profile's own _id
+// (ProfileCard uses profile._id when navigating, not user._id).
 async function getProfileById(profileId, viewerUser) {
   const profile = await Profile.findById(profileId).populate('user', 'name gender dob phone email status profileType');
   if (!profile) {
-    throw new ApiError(404, 'Profile nahi mili.', 'PROFILE_NOT_FOUND');
+    throw new ApiError(404, 'Profile not found.', 'PROFILE_NOT_FOUND');
   }
   return applyContactGating(profile, viewerUser);
 }

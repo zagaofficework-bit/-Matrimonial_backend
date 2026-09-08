@@ -3,7 +3,7 @@ const Joi = require('joi');
 function validateRange(value, helpers) {
   if (value && value.min !== undefined && value.max !== undefined) {
     if (value.min > value.max) {
-      return helpers.error('any.invalid', { message: 'min, max se bada nahi ho sakta' });
+     return helpers.error('any.invalid', { message: 'min cannot be greater than max' });
     }
   }
   return value;

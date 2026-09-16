@@ -68,7 +68,11 @@ const registerSchema = Joi.object({
     .optional()
     .messages({
       'string.max': 'City must not exceed 100 characters.'
-    })
+    }),
+
+  firebaseIdToken: Joi.string().required().messages({
+    'any.required': 'Phone verification is required.'
+  })
 });
 
 const loginSchema = Joi.object({

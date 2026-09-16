@@ -31,5 +31,10 @@ module.exports = {
   user: process.env.EMAIL_USER,
   password: process.env.EMAIL_PASS,
   from: process.env.EMAIL_FROM
+},
+firebase: {
+  projectId: process.env.FIREBASE_PROJECT_ID,
+  clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
+  privateKey: process.env.FIREBASE_PRIVATE_KEY
 }
 };

@@ -25,9 +25,16 @@ async function attachProfiles(items, userField) {
 }
 
 // SEND INTEREST
+// SEND INTEREST
 async function sendInterest(fromUserId, toUserId) {
   if (fromUserId.toString() === toUserId.toString()) {
     throw new ApiError(400, 'You cannot send an interest to yourself.', 'INVALID_TARGET');
+  }
+
+  // Apni profile banaye bina koi interest nahi bhej sakta
+  const senderProfile = await Profile.findOne({ user: fromUserId });
+  if (!senderProfile) {
+    throw new ApiError(403, 'Please complete your profile before sending an interest.', 'PROFILE_INCOMPLETE');
   }
 
   const existing = await Interest.findOne({ fromUser: fromUserId, toUser: toUserId });
@@ -48,7 +55,6 @@ async function sendInterest(fromUserId, toUserId) {
 
   return interest;
 }
-
 // SENT INTERESTS DEKHNA
 async function getSentInterests(userId) {
   const interests = await Interest.find({ fromUser: userId })

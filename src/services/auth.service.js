@@ -4,12 +4,21 @@ const ApiError = require('../utils/ApiError');
 const tokenService = require('./token.service');
 const emailService = require('./email.service');
 const env = require('../config/env');
+const { verifyFirebaseToken, normalizePhone } = require('./firebaseAuth.service');
 
 const RESET_TOKEN_TTL_MS = 30 * 60 * 1000; // 30 minutes
 
 // REGISTER
 async function registerUser(payload) {
-  const { name, gender, dob, phone, email, password, profileType, city } = payload;
+  const { name, gender, dob, phone, email, password, profileType, city, firebaseIdToken } = payload;
+
+  // NAYA: Pehle Firebase se phone verify karo
+  const { phoneNumber: verifiedPhone } = await verifyFirebaseToken(firebaseIdToken);
+
+  // NAYA: Confirm karo jo number verify hua, wahi register ho raha hai
+  if (normalizePhone(verifiedPhone) !== normalizePhone(phone)) {
+    throw new ApiError(400, 'Verified number and registration number do not match.', 'PHONE_MISMATCH');
+  }
 
   const existing = await User.findOne({ $or: [{ phone }, ...(email ? [{ email }] : [])] });
   if (existing) {
@@ -25,7 +34,8 @@ async function registerUser(payload) {
     passwordHash: password, // User model ka pre-save hook isko hash kar dega
     profileType,
     city,
-    status: 'incomplete'
+    status: 'incomplete',
+    isPhoneVerified: true // NAYA: Firebase se verify ho chuka hai
   });
 
   const tokens = await tokenService.issueTokenPair(user);
@@ -79,14 +89,9 @@ async function resetPassword(phone, newPassword) {
 }
 
 // FORGOT PASSWORD - EMAIL LINK FLOW
-// Step 1: user apna email deta hai, hum ek random token banake uska hash
-// DB me save karte hain (raw token kabhi DB me nahi jaata), aur raw token
-// wala link email pe bhejte hain.
 async function forgotPassword(email) {
   const user = await User.findOne({ email: email.toLowerCase() });
 
-  // Security: bata nahi rahe ki email exist karta hai ya nahi, taaki
-  // koi email enumerate na kar sake. User na mile to bhi chup-chaap return.
   if (!user) return;
 
   const rawToken = crypto.randomBytes(32).toString('hex');
@@ -105,7 +110,6 @@ async function forgotPassword(email) {
   );
 }
 
-// Step 2: user link se aaya raw token + naya password deta hai.
 async function resetPasswordWithToken(rawToken, newPassword) {
   const tokenHash = tokenService.hashToken(rawToken);
 
@@ -118,7 +122,7 @@ async function resetPasswordWithToken(rawToken, newPassword) {
     throw new ApiError(400, 'Invalid or expired reset token.', 'INVALID_RESET_TOKEN');
   }
 
-  user.passwordHash = newPassword; // pre-save hook hash kar dega
+  user.passwordHash = newPassword;
   user.resetPasswordToken = undefined;
   user.resetPasswordExpires = undefined;
   await user.save();

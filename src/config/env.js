@@ -3,6 +3,7 @@ require('dotenv').config();
 module.exports = {
   port: process.env.PORT || 5000,
   nodeEnv: process.env.NODE_ENV || 'development',
+
   mongodbUri: process.env.MONGODB_URI,
 
   jwt: {
@@ -18,23 +19,31 @@ module.exports = {
     apiSecret: process.env.CLOUDINARY_API_SECRET
   },
 
-  clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
+  clientUrl:
+    process.env.CLIENT_URL || 'http://localhost:5173',
 
   razorpay: {
     keyId: process.env.RAZORPAY_KEY_ID,
     keySecret: process.env.RAZORPAY_KEY_SECRET
   },
 
- email: {
-  host: process.env.EMAIL_HOST,
-  port: Number(process.env.EMAIL_PORT) || 587,
-  user: process.env.EMAIL_USER,
-  password: process.env.EMAIL_PASS,
-  from: process.env.EMAIL_FROM
-},
-firebase: {
-  projectId: process.env.FIREBASE_PROJECT_ID,
-  clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
-  privateKey: process.env.FIREBASE_PRIVATE_KEY
-}
+  // Existing email configuration
+  email: {
+    host: process.env.EMAIL_HOST,
+    port: Number(process.env.EMAIL_PORT) || 587,
+    user: process.env.EMAIL_USER,
+    password: process.env.EMAIL_PASS,
+    from: process.env.EMAIL_FROM
+  },
+
+  // EmailJS configuration
+  emailjs: {
+    serviceId: process.env.EMAILJS_SERVICE_ID,
+    templateId: process.env.EMAILJS_TEMPLATE_ID,
+    publicKey: process.env.EMAILJS_PUBLIC_KEY,
+    privateKey: process.env.EMAILJS_PRIVATE_KEY
+  }
+
+  // Firebase configuration is no longer needed
+  // for the registration OTP flow.
 };

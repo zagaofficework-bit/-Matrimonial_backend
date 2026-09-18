@@ -2,6 +2,7 @@ const asyncHandler = require('../utils/asyncHandler');
 const { sendSuccess } = require('../utils/ApiResponse');
 const authService = require('../services/auth.service');
 
+// Register user
 const register = asyncHandler(async (req, res) => {
   const result = await authService.registerUser(req.body);
 
@@ -13,6 +14,7 @@ const register = asyncHandler(async (req, res) => {
   );
 });
 
+// Login
 const login = asyncHandler(async (req, res) => {
   const { identifier, password } = req.body;
 
@@ -22,6 +24,38 @@ const login = asyncHandler(async (req, res) => {
     res,
     200,
     'Login successful.',
+    result
+  );
+});
+
+// Send Email OTP
+const sendEmailOtp = asyncHandler(async (req, res) => {
+  const { email, name, phone } = req.body;
+
+  await authService.sendEmailOtp(email, name, phone);
+
+  return sendSuccess(
+    res,
+    200,
+    'OTP sent successfully to your email.',
+    {}
+  );
+});
+
+// Verify Email OTP
+const verifyEmailOtp = asyncHandler(async (req, res) => {
+  const { email, phone, otp } = req.body;
+
+  const result = await authService.verifyEmailOtp(
+    email,
+    phone,
+    otp
+  );
+
+  return sendSuccess(
+    res,
+    200,
+    'Email verified successfully.',
     result
   );
 });
@@ -59,7 +93,10 @@ const resetPasswordWithToken = asyncHandler(async (req, res) => {
   const { token } = req.params;
   const { newPassword } = req.body;
 
-  await authService.resetPasswordWithToken(token, newPassword);
+  await authService.resetPasswordWithToken(
+    token,
+    newPassword
+  );
 
   return sendSuccess(
     res,
@@ -72,6 +109,8 @@ const resetPasswordWithToken = asyncHandler(async (req, res) => {
 module.exports = {
   register,
   login,
+  sendEmailOtp,
+  verifyEmailOtp,
   resetPassword,
   forgotPassword,
   resetPasswordWithToken

@@ -4,7 +4,8 @@ const phone = Joi.string()
   .pattern(/^\+?[0-9]{10,15}$/)
   .required()
   .messages({
-    'string.pattern.base': 'Phone number must be 10-15 digits.'
+    'string.pattern.base': 'Phone number must be 10-15 digits.',
+    'any.required': 'Phone number is required.'
   });
 
 const password = Joi.string()
@@ -46,11 +47,13 @@ const registerSchema = Joi.object({
 
   phone,
 
+  // Email is now REQUIRED because OTP will be sent to email
   email: Joi.string()
     .email()
-    .optional()
+    .required()
     .messages({
-      'string.email': 'Please enter a valid email address.'
+      'string.email': 'Please enter a valid email address.',
+      'any.required': 'Email address is required.'
     }),
 
   password,
@@ -59,7 +62,8 @@ const registerSchema = Joi.object({
     .valid('self', 'parent', 'sibling', 'relative', 'friend')
     .required()
     .messages({
-      'any.only': 'Profile type must be self, parent, sibling, relative, or friend.',
+      'any.only':
+        'Profile type must be self, parent, sibling, relative, or friend.',
       'any.required': 'Profile type is required.'
     }),
 
@@ -70,9 +74,13 @@ const registerSchema = Joi.object({
       'string.max': 'City must not exceed 100 characters.'
     }),
 
-  firebaseIdToken: Joi.string().required().messages({
-    'any.required': 'Phone verification is required.'
-  })
+  // Firebase token REMOVED
+  // Email OTP verification token will be required instead
+  emailVerificationToken: Joi.string()
+    .required()
+    .messages({
+      'any.required': 'Email verification is required.'
+    })
 });
 
 const loginSchema = Joi.object({
